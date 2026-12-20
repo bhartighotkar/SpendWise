@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import api from './api/axios';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, Filler, Legend, LinearScale, Tooltip } from 'chart.js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Bar, Doughnut } from 'react-chartjs-2';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
+import api from './api/axios';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend, Filler);
 const CATEGORIES = ['Food', 'Travel', 'Shopping', 'Bills', 'Health', 'Education', 'Entertainment', 'Other'];
@@ -73,7 +73,7 @@ function App() {
   const [budgetInput, setBudgetInput] = useState('');
   const [walletForm, setWalletForm] = useState({ type: 'deposit', amount: '', note: '' });
   const [goalForm, setGoalForm] = useState({ title: '', target: '' });
-  const [profileName, setProfileName] = useState('');
+  
 
   const loadData = useCallback(async () => {
     if (!user) return;
@@ -84,7 +84,7 @@ function App() {
     } catch (error) { if (error.response?.status === 401) signOut(); else toast.error(error.response?.data?.message || 'Could not load your data. Check that the API is running.'); }
     finally { setLoading(false); }
   }, [user]);
-  useEffect(() => { if (user) { localStorage.setItem('expense_user', JSON.stringify(user)); setProfileName(user.name || ''); loadData(); } }, [user, loadData]);
+  useEffect(() => { if (user) { localStorage.setItem('expense_user', JSON.stringify(user));  loadData(); } }, [user, loadData]);
   const signOut = () => { localStorage.removeItem('expense_token'); localStorage.removeItem('expense_user'); setUser(null); setExpenses([]); };
   const currentExpenses = useMemo(() => expenses.filter(e => monthKey(new Date(e.date)) === period), [expenses, period]);
   const total = currentExpenses.reduce((sum, e) => sum + Number(e.amount), 0);
